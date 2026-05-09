@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Annoying Experience Of Veksi</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            user-select: none;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            text-align: center;
+        }
+        
+        .button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .button:hover {
+            background-color: #ff5555;
+            transform: scale(1.1);
+        }
+        
+        .moving-text {
+            position: absolute;
+            font-size: 24px;
+            color: white;
+            animation: moveAround 10s infinite;
+        }
+        
+        @keyframes moveAround {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(calc(100vw - 200px), 0); }
+            50% { transform: translate(calc(100vw - 200px), calc(100vh - 50px)); }
+            75% { transform: translate(0, calc(100vh - 50px)); }
+            100% { transform: translate(0, 0); }
+        }
+        
+        .rickroll {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10001;
+        }
+        
+        .rickroll iframe {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .shake {
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="modal" id="welcomeModal">
+        <h2>Welcome to the Ultimate Annoying Experience!</h2>
+        <p>This website will test your patience in every possible way.</p>
+        <button class="button" id="startButton">I Dare You to Start</button>
+    </div>
+    
+    <div class="rickroll" id="rickroll">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+    
+    <script>
+        let annoyLevel = 0;
+        let intervalId;
+        let tabInterval;
+        let audioContext;
+        let oscillator;
+        
+        const welcomeModal = document.getElementById('welcomeModal');
+        const startButton = document.getElementById('startButton');
+        const overlay = document.getElementById('overlay');
+        const rickroll = document.getElementById('rickroll');
+        
+        startButton.addEventListener('click', function() {
+            welcomeModal.style.display = 'none';
+            startAnnoying();
+        });
+        
+        function startAnnoying() {
+            annoyLevel = 1;
+            
+            // Change background color rapidly
+            intervalId = setInterval(() => {
+                document.body.style.backgroundColor = `rgb(${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 255})`;
+            }, 100);
+            
+            // Create moving text elements
+            for (let i = 0; i < 5; i++) {
+                const text = document.createElement('div');
+                text.className = 'moving-text';
+                text.textContent = ['You can\'t escape!', 'Why are you still here?', 'Click anywhere to continue!', 'This will never end!', 'Your computer is now mine!'][i];
+                text.style.top = `${Math.random() * 80}%`;
+                text.style.left = `${Math.random() * 80}%`;
+                document.body.appendChild(text);
+            }
+            
+            // Create fake buttons that move when you try to click them
+            createMovingButtons();
+            
+            // Start opening new tabs after 3 seconds
+            setTimeout(() => {
+                tabInterval = setInterval(() => {
+                    if (annoyLevel >= 2) {
+                        window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank');
+                    }
+                }, 2000);
+            }, 3000);
+            
+            // Add shake effect to the whole page
+            setInterval(() => {
+                if (annoyLevel >= 3) {
+                    document.body.classList.add('shake');
+                    setTimeout(() => {
+                        document.body.classList.remove('shake');
+                    }, 500);
+                }
+            }, 3000);
+            
+            // Play annoying sound
+            setTimeout(() => {
+                if (annoyLevel >= 4) {
+                    playAnnoyingSound();
+                }
+            }, 5000);
+            
+            // Show rickroll after 10 seconds
+            setTimeout(() => {
+                if (annoyLevel >= 5) {
+                    rickroll.style.display = 'block';
+                }
+            }, 10000);
+            
+            // Increase annoyance level over time
+            setTimeout(() => annoyLevel = 2, 5000);
+            setTimeout(() => annoyLevel = 3, 10000);
+            setTimeout(() => annoyLevel = 4, 15000);
+            setTimeout(() => annoyLevel = 5, 20000);
+            
+            // Prevent closing the tab
+            window.addEventListener('beforeunload', function(e) {
+                e.preventDefault();
+                e.returnValue = 'Are you sure you want to leave? The fun is just getting started!';
+                return 'Are you sure you want to leave? The fun is just getting started!';
+            });
+            
+            // Disable right-click
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                alert('Right-clicking is not allowed!');
+            });
+            
+            // Create fake error messages
+            setTimeout(() => {
+                setInterval(() => {
+                    if (annoyLevel >= 3) {
+                        alert('ERROR: Your computer has been infected with a virus! Just kidding... or am I?');
+                    }
+                }, 15000);
+            }, 8000);
+        }
+        
+        function createMovingButtons() {
+            for (let i = 0; i < 10; i++) {
+                const button = document.createElement('button');
+                button.className = 'button';
+                button.textContent = 'Click me!';
+                button.style.position = 'absolute';
+                button.style.top = `${Math.random() * 80}%`;
+                button.style.left = `${Math.random() * 80}%`;
+                
+                button.addEventListener('mouseenter', function() {
+                    this.style.top = `${Math.random() * 80}%`;
+                    this.style.left = `\${Math.random() * 80}%`;
+                });
+                
+                button.addEventListener('click', function() {
+                    this.textContent = 'You got me!';
+                    setTimeout(() => {
+                        this.textContent = 'Click me!';
+                    }, 1000);
+                });
+                
+                document.body.appendChild(button);
+            }
+        }
+        
+        function playAnnoyingSound() {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.type = 'square';
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 2);
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.start();
+            
+            setTimeout(() => {
+                oscillator.stop();
+            }, 2000);
+            
+            // Repeat the sound
+            setTimeout(() => {
+                if (annoyLevel >= 4) {
+                    playAnnoyingSound();
+                }
+            }, 5000);
+        }
+        
+        // Make the cursor disappear and reappear randomly
+        setInterval(() => {
+            if (annoyLevel >= 4) {
+                document.body.style.cursor = 'none';
+                setTimeout(() => {
+                    document.body.style.cursor = 'default';
+                }, 1000);
+            }
+        }, 5000);
+        
+        // Randomly change the page zoom level
+        setInterval(() => {
+           if (annoyLevel >= 4) {
+                const zoomLevel = 0.5 + Math.random() * 1.5; // Random zoom between 0.5x and 2x
+                document.body.style.transform = `scale(${zoomLevel})`;
+                document.body.style.transformOrigin = 'center center';
+                
+                setTimeout(() => {
+                    document.body.style.transform = 'scale(1)';
+                }, 2000);
+            }
+        }, 8000);
+        
+        // Create pop-up windows with annoying messages
+        setTimeout(() => {
+            if (annoyLevel >= 5) {
+                setInterval(() => {
+                    const popup = window.open('', '_blank', 'width=300,height=200');
+                    if (popup) {
+                        popup.document.write('<html><body><h1>You can\'t escape!</h1><button onclick="window.close()">Close me if you can!</button></body></html>');
+                        
+                        // Make the popup move around
+                        let x = Math.random() * (screen.width - 300);
+                        let y = Math.random() * (screen.height - 200);
+                        popup.moveTo(x, y);
+                        
+                        // Move the popup every second
+                        const moveInterval = setInterval(() => {
+                            x = Math.random() * (screen.width - 300);
+                            y = Math.random() * (screen.height - 200);
+                            popup.moveTo(x, y);
+                        }, 1000);
+                        
+                        // Clear the interval when popup is closed
+                        popup.addEventListener('unload', () => {
+                            clearInterval(moveInterval);
+                        });
+                    }
+                }, 5000);
+            }
+        }, 12000);
+        
+        // Create infinite scroll of annoying content
+        setTimeout(() => {
+            if (annoyLevel >= 5) {
+                const contentContainer = document.createElement('div');
+                contentContainer.style.position = 'fixed';
+                contentContainer.style.top = '0';
+                contentContainer.style.left = '0';
+                contentContainer.style.width = '100%';
+                contentContainer.style.height = '100%';
+                contentContainer.style.overflow = 'auto';
+                contentContainer.style.zIndex = '9998';
+                contentContainer.style.pointerEvents = 'none';
+                
+                for (let i = 0; i < 100; i++) {
+                    const content = document.createElement('div');
+                    content.style.padding = '20px';
+                    content.style.margin = '10px';
+                    content.style.backgroundColor = `rgb(${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 255})`;
+                    content.style.fontSize = '24px';
+                    content.textContent = 'This is annoying content #' + (i + 1);
+                    contentContainer.appendChild(content);
+                }
+                
+                document.body.appendChild(contentContainer);
+            }
+        }, 15000);
+        
+        // Randomly rotate the page
+        setInterval(() => {
+            if (annoyLevel >= 5) {
+                const rotation = Math.random() * 10 - 5; // Random rotation between -5 and 5 degrees
+                document.body.style.transform = `rotate(${rotation}deg)`;
+                
+                setTimeout(() => {
+                    document.body.style.transform = 'rotate(0deg)';
+                }, 1000);
+            }
+        }, 7000);
+        
+        // Create fake system notifications
+        setTimeout(() => {
+            if (annoyLevel >= 5 && 'Notification' in window) {
+                // Request permission for notifications
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        setInterval(() => {
+                            new Notification('Annoying Alert!', {
+                                body: 'Your computer is running out of memory! Click here to fix it!',
+                                icon: 'https://picsum.photos/seed/notification/100/100.jpg'
+                            });
+                        }, 10000);
+                    }
+                });
+            }
+        }, 20000);
+    </script>
+</body>
+</html>
